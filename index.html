@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кино На Кушетке — Дашборд продакшена</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{
+  --bg:#101017; --bg2:#181820; --bg3:#21212c; --bg4:#2a2a38;
+  --border:#2e2e3c; --border2:#3a3a4c;
+  --text:#ECECF1; --muted:#9595a8; --muted2:#6c6c80;
+  --accent:#FF5C6C; --accent2:#FFB454;
+  --rodion:#4FA3FF; --svetlana:#FF6FB5; --both:#FFC24B;
+  --todo:#6c6c80; --prog:#FFB454; --done:#2ECC71;
+  --radius:14px; --radius-sm:9px;
+  --shadow:0 8px 30px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif;
+  background:var(--bg); color:var(--text);
+  font-size:14px; line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(900px 500px at 12% -8%, rgba(255,92,108,.10), transparent 60%),
+    radial-gradient(900px 500px at 95% 0%, rgba(79,163,255,.09), transparent 55%);
+}
+button{font-family:inherit;cursor:pointer;border:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:14px}
+a{color:inherit}
+[hidden]{display:none!important}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+
+/* ---------- Buttons ---------- */
+.btn{
+  background:var(--bg4); color:var(--text);
+  padding:9px 14px; border-radius:var(--radius-sm);
+  font-weight:600; font-size:13px; border:1px solid var(--border2);
+  transition:.15s; white-space:nowrap; display:inline-flex; align-items:center; gap:6px;
+}
+.btn:hover{filter:brightness(1.18)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;border-color:var(--border)}
+.btn.ghost:hover{background:var(--bg3)}
+.btn.ghost.on{background:var(--accent);border-color:var(--accent);color:#1a0d10}
+.btn.primary,.btn:not(.ghost):not(.run):not(.done-btn):not(.danger){
+  background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#23120a; border-color:transparent;
+}
+.btn.run{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#23120a;border-color:transparent}
+.btn.done-btn{background:var(--done);color:#06351b;border-color:transparent}
+.btn.danger{background:transparent;border-color:#5a2730;color:#ff7b8c}
+.btn.danger:hover{background:#3a1f25}
+.btn.sm{padding:6px 9px;font-size:12px}
+.btn.xs{padding:3px 6px;font-size:11px;background:transparent;border-color:transparent}
+.link-btn{background:none;border:none;color:var(--accent2);font-weight:700;text-decoration:underline;padding:0}
+
+/* ---------- Login ---------- */
+.overlay{
+  position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(1200px 700px at 50% 0%,#1c1c28,#0c0c12); padding:24px;
+}
+.login-box{
+  background:var(--bg2);border:1px solid var(--border);border-radius:22px;
+  padding:42px 38px;max-width:480px;width:100%;text-align:center;box-shadow:var(--shadow);
+}
+.login-logo{font-size:54px;line-height:1}
+.login-box h1{font-size:27px;font-weight:900;margin:10px 0 4px;letter-spacing:-.5px}
+.login-sub{color:var(--muted);margin-bottom:26px}
+.login-users{display:grid;gap:14px}
+.login-user{
+  display:flex;align-items:center;gap:14px;text-align:left;
+  background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);
+  padding:16px 18px;transition:.15s;
+}
+.login-user:hover{border-color:var(--accent);transform:translateY(-2px);background:var(--bg4)}
+.login-user>span:nth-child(2){font-weight:800;font-size:17px}
+.login-user small{display:block;color:var(--muted2);font-weight:500;font-size:11.5px;margin-top:2px}
+.login-user>div{flex:1}
+
+/* ---------- Avatar / badges ---------- */
+.avatar{
+  width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  font-weight:800;color:#fff;font-size:17px;flex-shrink:0;
+}
+.avatar.sm{width:26px;height:26px;font-size:12px}
+.badge{
+  font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;white-space:nowrap;
+}
+
+/* ---------- Topbar ---------- */
+#topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:14px 22px;background:var(--bg2);border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:30;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-logo{font-size:30px}
+.brand-name{font-weight:900;font-size:18px;letter-spacing:-.4px}
+.brand-sub{font-size:11px;color:var(--muted2);text-transform:uppercase;letter-spacing:1.5px}
+.topbar-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.me{display:flex;align-items:center;gap:8px;font-weight:700;padding-left:6px}
+
+/* ---------- Layout ---------- */
+main{max-width:1180px;margin:0 auto;padding:22px}
+#demoBanner{
+  background:linear-gradient(90deg,#3a2a14,#33240f);border-bottom:1px solid #5a431f;
+  padding:9px 22px;font-size:13px;color:#ffd9a0;display:flex;gap:10px;
+  align-items:center;justify-content:center;flex-wrap:wrap;
+}
+
+/* ---------- Now panel ---------- */
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.panel-head h2{font-size:15px;font-weight:800;letter-spacing:-.2px}
+#nowPanel{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px 18px;margin-bottom:18px;
+}
+.now-empty{color:var(--muted2);font-size:13px;padding:6px 0}
+.now-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.now-card{
+  background:var(--bg3);border:1px solid var(--border2);border-left:4px solid var(--c,var(--accent));
+  border-radius:var(--radius-sm);padding:12px 14px;
+}
+.now-task{font-weight:800;font-size:14px}
+.now-video{color:var(--muted);font-size:12px;margin:2px 0 9px}
+.now-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+/* ---------- Tabs ---------- */
+#tabNav{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.tab{
+  background:transparent;color:var(--muted);padding:9px 16px;border-radius:10px;
+  font-weight:700;font-size:13.5px;border:1px solid transparent;transition:.15s;
+}
+.tab:hover{color:var(--text);background:var(--bg2)}
+.tab.active{
+  background:var(--bg2);color:var(--text);border-color:var(--border);
+  box-shadow:inset 0 -2px 0 var(--accent);
+}
+
+/* ---------- Filters ---------- */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.chip{
+  background:var(--bg2);border:1px solid var(--border);color:var(--muted);
+  padding:6px 13px;border-radius:20px;font-weight:600;font-size:12.5px;transition:.15s;
+}
+.chip:hover{color:var(--text)}
+.chip.on{background:var(--accent);color:#1a0d10;border-color:var(--accent)}
+.filters select{
+  background:var(--bg2);border:1px solid var(--border);color:var(--text);
+  padding:7px 11px;border-radius:9px;font-weight:600;
+}
+
+/* ---------- Add forms ---------- */
+.add-video{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.add-video input{
+  flex:1;min-width:200px;background:var(--bg2);border:1px solid var(--border);
+  color:var(--text);padding:11px 14px;border-radius:var(--radius-sm);
+}
+.add-video input:focus{outline:none;border-color:var(--accent)}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.add-link{margin-bottom:16px;display:grid;gap:10px}
+.add-link-row{display:flex;gap:10px;flex-wrap:wrap}
+.add-link input,.add-link select{
+  background:var(--bg3);border:1px solid var(--border2);color:var(--text);
+  padding:10px 12px;border-radius:9px;
+}
+.add-link input{flex:1;min-width:160px}
+.add-link select{min-width:150px;flex:1}
+.add-link input:focus,.add-link select:focus{outline:none;border-color:var(--accent)}
+
+/* ---------- Video cards ---------- */
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.video-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.video-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:14px 16px;background:var(--bg3);border-bottom:1px solid var(--border);
+}
+.video-title{font-weight:800;font-size:15px}
+.video-head-right{display:flex;align-items:center;gap:8px}
+.mini-progress{width:64px;height:7px;background:var(--bg);border-radius:4px;overflow:hidden;display:inline-block}
+.mini-progress>span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.video-pct{font-size:12px;font-weight:700;color:var(--muted)}
+.task-list{padding:6px 8px}
+
+/* ---------- Task rows ---------- */
+.task-row{
+  display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:9px;transition:.12s;
+}
+.task-row:hover{background:var(--bg3)}
+.task-dot{width:11px;height:11px;border-radius:50%;background:var(--c);flex-shrink:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
+.task-main{flex:1;min-width:0}
+.task-name{font-weight:600;font-size:13.5px}
+.task-row.status-done .task-name{color:var(--muted)}
+.task-sub{display:flex;align-items:center;gap:6px;margin-top:3px;flex-wrap:wrap}
+.task-ctl{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.due-chip{
+  background:var(--bg);border:1px solid var(--border);color:var(--muted);
+  font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:20px;
+}
+.due-chip:hover{border-color:var(--border2)}
+.due-chip.due-ok{color:#8fd7a8;border-color:#2c4634}
+.due-chip.due-soon{color:#ffce7a;border-color:#5a431f}
+.due-chip.due-over{color:#ff8c9c;border-color:#5a2730;background:#3a1f25}
+.due-chip.due-done{color:var(--muted2)}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:13px}
+.timer.live{color:var(--prog)}
+.timer.fin{color:var(--done)}
+
+.due{font-size:11px;font-weight:700;margin-top:8px}
+.due.due-ok{color:#8fd7a8}.due.due-soon{color:#ffce7a}
+.due.due-over{color:#ff8c9c}.due.due-done{color:var(--muted2)}
+
+/* ---------- Progress tab ---------- */
+.prog-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
+.stat-num{font-size:26px;font-weight:900;letter-spacing:-1px}
+.stat-lbl{color:var(--muted);font-size:12px;font-weight:600}
+.prog-video{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin-bottom:14px}
+.prog-video h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.pbar{display:flex;height:26px;border-radius:8px;overflow:hidden;background:var(--bg);gap:2px}
+.pbar.done{height:30px;gap:0}
+.pseg{transition:.3s;min-width:3px}
+.pbar:not(.done) .pseg{background:var(--bg4)}
+.pbar:not(.done) .pseg.done{background:var(--c)}
+.pbar:not(.done) .pseg.prog{
+  background:repeating-linear-gradient(45deg,var(--c),var(--c) 7px,color-mix(in srgb,var(--c) 55%,#000) 7px,color-mix(in srgb,var(--c) 55%,#000) 14px);
+}
+.pbar-cap{margin-top:9px;font-size:12.5px;color:var(--muted)}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:5px 16px;margin-top:12px}
+.leg{font-size:12px}
+.leg-dot{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:5px;vertical-align:-1px}
+
+/* ---------- Links ---------- */
+.links-list{display:grid;gap:12px}
+.link-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
+.link-top{display:flex;align-items:center;gap:10px}
+.cat-badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:7px;white-space:nowrap}
+.link-title{font-weight:700;font-size:14px;text-decoration:none;flex:1;min-width:0}
+.link-title:hover{color:var(--accent2)}
+.link-meta{color:var(--muted2);font-size:11.5px;margin-top:5px}
+.comments{margin-top:10px;display:grid;gap:6px}
+.cmt{
+  background:var(--bg3);border-radius:8px;padding:7px 10px;font-size:12.5px;
+  display:flex;gap:7px;flex-wrap:wrap;align-items:baseline;
+}
+.cmt b{font-size:12px}
+.cmt i{color:var(--muted2);font-size:10.5px;margin-left:auto;font-style:normal}
+.cmt-form{display:flex;gap:7px;margin-top:9px}
+.cmt-form input{
+  flex:1;background:var(--bg3);border:1px solid var(--border2);color:var(--text);
+  padding:8px 11px;border-radius:8px;
+}
+.cmt-form input:focus{outline:none;border-color:var(--accent)}
+
+/* ---------- Feed ---------- */
+.feed-wrap{max-width:680px;margin:0 auto}
+.feed-form{display:grid;gap:9px;margin-bottom:18px}
+.feed-form textarea{
+  background:var(--bg2);border:1px solid var(--border);color:var(--text);
+  padding:12px 14px;border-radius:var(--radius-sm);resize:vertical;min-height:58px;
+}
+.feed-form textarea:focus{outline:none;border-color:var(--accent)}
+.feed-form button{justify-self:end}
+.feed-list{display:grid;gap:10px}
+.note{display:flex;gap:11px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:13px 15px}
+.note-body{flex:1;min-width:0}
+.note-head{display:flex;align-items:center;gap:8px}
+.note-head b{font-size:13px}
+.note-head i{color:var(--muted2);font-size:11px;font-style:normal}
+.note-head .btn{margin-left:auto}
+.note-text{margin-top:4px;font-size:13.5px;word-wrap:break-word}
+
+/* ---------- Empty ---------- */
+.empty{
+  text-align:center;color:var(--muted2);padding:48px 20px;font-size:14px;
+  background:var(--bg2);border:1px dashed var(--border2);border-radius:var(--radius);
+}
+
+/* ---------- Modal ---------- */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:80;background:rgba(8,8,12,.72);
+  display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px);
+}
+.modal{
+  background:var(--bg2);border:1px solid var(--border2);border-radius:18px;
+  width:100%;max-width:460px;box-shadow:var(--shadow);max-height:88vh;overflow:auto;
+}
+.modal.wide{max-width:600px}
+.modal-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px;border-bottom:1px solid var(--border);
+}
+.modal-head h3{font-size:16px;font-weight:800}
+.modal-body{padding:20px}
+.modal-body label{display:block;font-weight:700;font-size:12.5px;margin-bottom:14px;color:var(--muted)}
+.modal-body label input,.modal-body label select{
+  display:block;width:100%;margin-top:6px;background:var(--bg3);
+  border:1px solid var(--border2);color:var(--text);padding:10px 12px;border-radius:9px;font-weight:500;
+}
+.modal-body label input[type=color]{height:42px;padding:4px;cursor:pointer}
+.modal-body input:focus,.modal-body select:focus{outline:none;border-color:var(--accent)}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+.modal-actions .btn.danger{margin-right:auto}
+.help-step{display:flex;gap:12px;margin-bottom:14px}
+.help-num{
+  width:24px;height:24px;border-radius:50%;background:var(--accent);color:#1a0d10;
+  font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.help-step div{font-size:13px}
+.code{
+  background:var(--bg);border:1px solid var(--border2);border-radius:9px;
+  padding:11px 13px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;
+  white-space:pre;overflow:auto;margin:8px 0;color:#c8d6e5;
+}
+.help-mode{
+  font-size:12px;font-weight:700;padding:7px 12px;border-radius:9px;margin-bottom:16px;
+}
+.help-mode.cloud{background:#15321f;color:#7be0a0;border:1px solid #2c5a3a}
+.help-mode.demo{background:#33240f;color:#ffd9a0;border:1px solid #5a431f}
+
+@media(max-width:640px){
+  main{padding:14px}
+  #topbar{padding:12px 14px}
+  .videos{grid-template-columns:1fr}
+  .brand-sub{display:none}
+  .task-row{flex-wrap:wrap}
+  .task-ctl{flex-basis:100%;justify-content:flex-end;flex-wrap:wrap;padding-left:21px;margin-top:4px}
+  .me span:last-child{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div id="loginOverlay" class="overlay">
+  <div class="login-box">
+    <div class="login-logo">🎬</div>
+    <h1>Кино На Кушетке</h1>
+    <p class="login-sub">Дашборд продакшена · выберите участника</p>
+    <div class="login-users">
+      <button class="login-user" data-login="rodion">
+        <span class="avatar" style="background:#4FA3FF">Р</span>
+        <div><span>Родион</span><small>монтаж · обложка · рилс/шортс · заливка</small></div>
+      </button>
+      <button class="login-user" data-login="svetlana">
+        <span class="avatar" style="background:#FF6FB5">С</span>
+        <div><span>Светлана</span><small>сценарий · название · рилс/шортс · заливка</small></div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app" hidden>
+  <header id="topbar"></header>
+  <div id="demoBanner" hidden></div>
+  <main>
+    <section id="nowPanel"></section>
+    <nav id="tabNav"></nav>
+    <section id="tabContent"></section>
+  </main>
+</div>
+<div id="modalRoot"></div>
+
+<script>
+'use strict';
+
+/* =====================================================================
+   FIREBASE CONFIG
+   Вставьте сюда данные из консоли Firebase (кнопка "?" в шапке — инструкция).
+   Пока поля пустые — приложение работает в демо-режиме (localStorage).
+   ===================================================================== */
+const firebaseConfig = {
+  apiKey: "AIzaSyCCzSleRoIzS4SsYvYWduQQ2HJf1zpxAfM",
+  authDomain: "cineoncoach.firebaseapp.com",
+  projectId: "cineoncoach",
+  storageBucket: "cineoncoach.firebasestorage.app",
+  messagingSenderId: "529337371356",
+  appId: "1:529337371356:web:3f35aa5215edda2c1dc219",
+  measurementId: "G-P6PEZXCC4E"
+};
+
+/* ===================== Константы ===================== */
+const USERS = {
+  rodion:   { name:'Родион',   color:'#4FA3FF', initial:'Р' },
+  svetlana: { name:'Светлана', color:'#FF6FB5', initial:'С' },
+  both:     { name:'Общая',    color:'#FFC24B', initial:'∞' }
+};
+const DEFAULT_TASKS = [
+  { name:'Сценарий',            assignee:'svetlana', color:'#8E7CFF' },
+  { name:'Монтаж',              assignee:'rodion',   color:'#2EC3A6' },
+  { name:'Название и описание', assignee:'svetlana', color:'#4FA3FF' },
+  { name:'Создание обложки',    assignee:'rodion',   color:'#FF8A5C' },
+  { name:'Рилс/шортс',          assignee:'both',     color:'#FF6FB5' },
+  { name:'Заливка на канал',    assignee:'both',     color:'#FFC24B' }
+];
+const LINK_CATS = {
+  'Сценарий':'#8E7CFF', 'Черновик':'#FF8A5C',
+  'Готовое видео':'#2EC3A6', 'Общее':'#4FA3FF'
+};
+const COLLECTIONS = ['videos','tasks','links','comments','feed'];
+const STATUS_RU = { todo:'не начат', in_progress:'в работе', done:'готово' };
+
+/* ===================== Состояние ===================== */
+let MODE = 'demo';
+let fdb = null;
+const STORE = { videos:[], tasks:[], links:[], comments:[], feed:[] };
+let currentUser = localStorage.getItem('kink-user') || null;
+let activeTab   = 'videos';
+let editMode    = localStorage.getItem('kink-edit') === '1';
+let videoFilter = 'all';
+let linkVideoFilter = 'all';
+let linkCatFilter   = 'all';
+const drafts = {};
+
+/* ===================== Утилиты ===================== */
+const $  = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const uid = ()=> Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>(
+  {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const task  = id => STORE.tasks.find(t=>t.id===id);
+const video = id => STORE.videos.find(v=>v.id===id);
+
+function fmtTimer(ms){
+  if(!ms||ms<0) ms=0;
+  const s=Math.floor(ms/1000), d=Math.floor(s/86400),
+        h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), ss=s%60,
+        p=n=>String(n).padStart(2,'0');
+  return (d>0? d+'д ':'')+p(h)+':'+p(m)+':'+p(ss);
+}
+function fmtDur(ms){
+  if(!ms||ms<0) ms=0;
+  const s=Math.floor(ms/1000), d=Math.floor(s/86400),
+        h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), ss=s%60;
+  if(d>0) return d+'д '+h+'ч '+m+'м';
+  if(h>0) return h+'ч '+m+'м';
+  if(m>0) return m+'м '+ss+'с';
+  return ss+'с';
+}
+function fmtAgo(ts){
+  const diff=Date.now()-ts, m=Math.floor(diff/60000),
+        h=Math.floor(diff/3600000), d=Math.floor(diff/86400000);
+  if(m<1) return 'только что';
+  if(m<60) return m+' мин назад';
+  if(h<24) return h+' ч назад';
+  if(d<7) return d+' дн назад';
+  return new Date(ts).toLocaleDateString('ru-RU');
+}
+function fmtDate(s){
+  return new Date(s+'T00:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'});
+}
+function dueInfo(t){
+  if(!t.dueDate) return null;
+  const today=new Date(); today.setHours(0,0,0,0);
+  const days=Math.round((new Date(t.dueDate+'T00:00:00')-today)/86400000);
+  if(t.status==='done') return {cls:'due-done', label:'срок '+fmtDate(t.dueDate)};
+  if(days<0)   return {cls:'due-over', label:'просрочено на '+(-days)+' дн'};
+  if(days===0) return {cls:'due-soon', label:'срок сегодня'};
+  if(days<=2)  return {cls:'due-soon', label:'осталось '+days+' дн'};
+  return {cls:'due-ok', label:'до '+fmtDate(t.dueDate)};
+}
+function taskElapsed(t){
+  let ms=t.accumulatedMs||0;
+  if(t.status==='in_progress'&&t.startedAt) ms+=Date.now()-t.startedAt;
+  return ms;
+}
+
+/* ===================== Хранилище ===================== */
+const DEMO_KEY='kink-dashboard-v1';
+const FB_SDK=[
+  'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js',
+  'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js'
+];
+const isCloud = ()=> !!firebaseConfig.projectId;
+
+function loadScript(src){
+  return new Promise((resolve,reject)=>{
+    const s=document.createElement('script');
+    s.src=src; s.async=true;
+    s.onload=resolve;
+    s.onerror=()=>reject(new Error('Не удалось загрузить '+src));
+    document.head.appendChild(s);
+  });
+}
+
+/* Firebase подгружается динамически и только в облачном режиме —
+   интерфейс и демо-режим никогда не ждут загрузки внешних скриптов. */
+async function initStorage(){
+  if(isCloud()){
+    MODE='cloud';
+    try{
+      for(const url of FB_SDK) await loadScript(url);
+      firebase.initializeApp(firebaseConfig);
+      fdb=firebase.firestore();
+      COLLECTIONS.forEach(c=>{
+        fdb.collection(c).onSnapshot(
+          snap=>{ STORE[c]=snap.docs.map(d=>({id:d.id,...d.data()})); renderDynamic(); },
+          err=>console.error('Firestore['+c+']',err)
+        );
+      });
+    }catch(e){
+      console.error(e);
+      MODE='demo'; loadDemo(); renderDynamic();
+      alert('Не удалось подключиться к Firebase — работаем в демо-режиме (данные сохраняются локально в этом браузере).');
+    }
+  } else {
+    MODE='demo';
+    loadDemo();
+    window.addEventListener('storage',e=>{
+      if(e.key===DEMO_KEY){ loadDemo(); renderDynamic(); }
+    });
+  }
+}
+function loadDemo(){
+  try{
+    const d=JSON.parse(localStorage.getItem(DEMO_KEY)||'{}');
+    COLLECTIONS.forEach(c=> STORE[c]=Array.isArray(d[c])?d[c]:[]);
+  }catch(e){ console.warn(e); }
+}
+function saveDemo(){ localStorage.setItem(DEMO_KEY,JSON.stringify(STORE)); }
+
+async function dbAdd(coll,obj){
+  if(MODE==='cloud'){ const r=await fdb.collection(coll).add(obj); return r.id; }
+  const rec={id:uid(),...obj}; STORE[coll].push(rec); saveDemo(); renderDynamic();
+  return rec.id;
+}
+async function dbUpdate(coll,id,patch){
+  if(MODE==='cloud'){ await fdb.collection(coll).doc(id).update(patch); return; }
+  const o=STORE[coll].find(x=>x.id===id);
+  if(o){ Object.assign(o,patch); saveDemo(); renderDynamic(); }
+}
+async function dbRemove(coll,id){
+  if(MODE==='cloud'){ await fdb.collection(coll).doc(id).delete(); return; }
+  STORE[coll]=STORE[coll].filter(x=>x.id!==id); saveDemo(); renderDynamic();
+}
+
+/* ===================== Действия с данными ===================== */
+async function createVideo(title){
+  const now=Date.now();
+  const videoId=await dbAdd('videos',{title,createdAt:now});
+  for(let i=0;i<DEFAULT_TASKS.length;i++){
+    const t=DEFAULT_TASKS[i];
+    await dbAdd('tasks',{
+      videoId, name:t.name, assignee:t.assignee, color:t.color,
+      status:'todo', startedAt:null, accumulatedMs:0, finishedAt:null,
+      dueDate:null, order:i, createdAt:now+i
+    });
+  }
+}
+async function deleteVideo(id){
+  for(const t of STORE.tasks.filter(t=>t.videoId===id)) await dbRemove('tasks',t.id);
+  for(const l of STORE.links.filter(l=>l.videoId===id)){
+    for(const c of STORE.comments.filter(c=>c.linkId===l.id)) await dbRemove('comments',c.id);
+    await dbRemove('links',l.id);
+  }
+  await dbRemove('videos',id);
+}
+async function deleteLink(id){
+  for(const c of STORE.comments.filter(c=>c.linkId===id)) await dbRemove('comments',c.id);
+  await dbRemove('links',id);
+}
+async function startTask(t){
+  await dbUpdate('tasks',t.id,{status:'in_progress',startedAt:Date.now(),finishedAt:null});
+}
+async function finishTask(t){
+  let acc=t.accumulatedMs||0;
+  if(t.status==='in_progress'&&t.startedAt) acc+=Date.now()-t.startedAt;
+  await dbUpdate('tasks',t.id,{status:'done',startedAt:null,accumulatedMs:acc,finishedAt:Date.now()});
+}
+async function reopenTask(t){
+  await dbUpdate('tasks',t.id,{status:'in_progress',startedAt:Date.now(),finishedAt:null});
+}
+async function moveTask(id,dir){
+  const t=task(id); if(!t) return;
+  const sibs=STORE.tasks.filter(x=>x.videoId===t.videoId)
+                        .sort((a,b)=>(a.order||0)-(b.order||0));
+  const i=sibs.findIndex(x=>x.id===id), j=i+dir;
+  if(j<0||j>=sibs.length) return;
+  const other=sibs[j];
+  await dbUpdate('tasks',t.id,{order:other.order||0});
+  await dbUpdate('tasks',other.id,{order:t.order||0});
+}
+
+/* ===================== Авторизация ===================== */
+function login(u){
+  currentUser=u; localStorage.setItem('kink-user',u);
+  $('#loginOverlay').hidden=true; $('#app').hidden=false;
+  renderTopbar(); renderTabNav(); renderDynamic();
+}
+function logout(){
+  currentUser=null; localStorage.removeItem('kink-user');
+  $('#app').hidden=true; $('#loginOverlay').hidden=false;
+}
+
+/* ===================== Рендер: шапка / навигация ===================== */
+function renderTopbar(){
+  const u=USERS[currentUser];
+  $('#topbar').innerHTML=`
+    <div class="brand">
+      <span class="brand-logo">🎬</span>
+      <div>
+        <div class="brand-name">Кино На Кушетке</div>
+        <div class="brand-sub">дашборд продакшена</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="btn ghost ${editMode?'on':''}" data-action="toggle-edit">
+        ${editMode?'✓ ':'✎ '}Редактирование</button>
+      <button class="btn ghost" data-action="help" title="Настройка и помощь">?</button>
+      <div class="me">
+        <span class="avatar sm" style="background:${u.color}">${u.initial}</span>
+        <span>${u.name}</span>
+      </div>
+      <button class="btn ghost" data-action="logout">Выйти</button>
+    </div>`;
+}
+const TABS=[['videos','🎞 Ролики'],['progress','📊 Прогресс'],['links','🔗 Ссылки'],['feed','💬 Лента']];
+function renderTabNav(){
+  $('#tabNav').innerHTML=TABS.map(([k,l])=>
+    `<button class="tab ${activeTab===k?'active':''}" data-tab="${k}">${l}</button>`).join('');
+}
+
+/* ===================== Рендер: динамика ===================== */
+function renderDynamic(){
+  const ae=document.activeElement;
+  const fKey=ae&&ae.dataset?ae.dataset.draft:null;
+  const selPos=ae&&ae.selectionStart;
+  renderDemoBanner();
+  renderNowPanel();
+  renderTabContent();
+  $$('[data-draft]').forEach(el=>{
+    if(drafts[el.dataset.draft]!==undefined) el.value=drafts[el.dataset.draft];
+  });
+  if(fKey){
+    const el=$(`[data-draft="${CSS.escape(fKey)}"]`);
+    if(el){ el.focus(); try{el.setSelectionRange(selPos,selPos);}catch(_){} }
+  }
+}
+function renderDemoBanner(){
+  const b=$('#demoBanner');
+  if(MODE==='demo'){
+    b.hidden=false;
+    b.innerHTML=`⚠️ Демо-режим — данные хранятся только в этом браузере и не синхронизируются.
+      <button class="link-btn" data-action="help">Как подключить Firebase →</button>`;
+  } else b.hidden=true;
+}
+function renderNowPanel(){
+  const active=STORE.tasks.filter(t=>t.status==='in_progress')
+                          .sort((a,b)=>(a.startedAt||0)-(b.startedAt||0));
+  let html=`<div class="panel-head"><h2>⏱ Сейчас в работе</h2>
+    <span class="small muted">${active.length} ${plural(active.length,'задача','задачи','задач')}</span></div>`;
+  if(!active.length){
+    html+=`<div class="now-empty">Никто пока не взял задачу в работу. Откройте «Ролики» и нажмите «Взять в работу».</div>`;
+  } else {
+    html+='<div class="now-grid">'+active.map(t=>{
+      const v=video(t.videoId), u=USERS[t.assignee], di=dueInfo(t);
+      return `<div class="now-card" style="--c:${t.color}">
+        <div class="now-task">${esc(t.name)}</div>
+        <div class="now-video">🎞 ${v?esc(v.title):'—'}</div>
+        <div class="now-meta">
+          <span class="badge" style="background:${u.color}22;color:${u.color}">${u.name}</span>
+          <span class="timer live" data-live data-acc="${t.accumulatedMs||0}" data-started="${t.startedAt||0}">${fmtTimer(taskElapsed(t))}</span>
+        </div>
+        ${di?`<div class="due ${di.cls}">${di.label}</div>`:''}
+      </div>`;
+    }).join('')+'</div>';
+  }
+  $('#nowPanel').innerHTML=html;
+}
+function plural(n,a,b,c){
+  const m=n%100, d=n%10;
+  if(m>=11&&m<=14) return c;
+  if(d===1) return a;
+  if(d>=2&&d<=4) return b;
+  return c;
+}
+function renderTabContent(){
+  let html='';
+  if(activeTab==='videos')        html=renderVideosTab();
+  else if(activeTab==='progress') html=renderProgressTab();
+  else if(activeTab==='links')    html=renderLinksTab();
+  else if(activeTab==='feed')     html=renderFeedTab();
+  $('#tabContent').innerHTML=html;
+}
+
+/* ===================== Вкладка: Ролики ===================== */
+function filterTasks(tasks){
+  if(videoFilter==='all') return tasks;
+  const who=videoFilter==='mine'?currentUser:videoFilter;
+  return tasks.filter(t=>t.assignee===who||t.assignee==='both');
+}
+function renderVideosTab(){
+  const videos=STORE.videos.slice().sort((a,b)=>a.createdAt-b.createdAt);
+  const fl=[['all','Все этапы'],['mine','Мои задачи'],['rodion','Родион'],['svetlana','Светлана']];
+  let html=`
+  <form class="add-video" data-form="add-video">
+    <input data-draft="add-video" placeholder="Название нового ролика…" autocomplete="off">
+    <button class="btn">+ Добавить ролик</button>
+  </form>
+  <div class="filters">
+    ${fl.map(([k,l])=>`<button class="chip ${videoFilter===k?'on':''}" data-action="vfilter" data-f="${k}">${l}</button>`).join('')}
+  </div>`;
+  if(!videos.length){
+    html+=`<div class="empty">🎬 Пока нет роликов.<br>Добавьте первый в поле выше.</div>`;
+    return html;
+  }
+  const cards=videos.map(videoCard).filter(Boolean);
+  html+= cards.length
+    ? '<div class="videos">'+cards.join('')+'</div>'
+    : `<div class="empty">Нет этапов под выбранным фильтром.</div>`;
+  return html;
+}
+function videoCard(v){
+  const all=STORE.tasks.filter(t=>t.videoId===v.id).sort((a,b)=>(a.order||0)-(b.order||0));
+  const shown=filterTasks(all);
+  if(videoFilter!=='all' && !shown.length) return '';
+  const done=all.filter(t=>t.status==='done').length;
+  const pct=all.length?Math.round(done/all.length*100):0;
+  return `<div class="video-card">
+    <div class="video-head">
+      <div class="video-title">${esc(v.title)}</div>
+      <div class="video-head-right">
+        <span class="mini-progress"><span style="width:${pct}%"></span></span>
+        <span class="video-pct">${done}/${all.length}</span>
+        ${editMode?`
+          <button class="btn ghost sm" data-action="add-task" data-id="${v.id}" title="Добавить этап">+</button>
+          <button class="btn ghost sm" data-action="edit-video" data-id="${v.id}" title="Изменить ролик">✎</button>`:''}
+      </div>
+    </div>
+    <div class="task-list">
+      ${shown.length?shown.map(taskRow).join(''):'<div class="muted small" style="padding:10px">Нет этапов</div>'}
+    </div>
+  </div>`;
+}
+function taskRow(t){
+  const u=USERS[t.assignee], di=dueInfo(t);
+  let ctl;
+  if(t.status==='todo'){
+    ctl=`<button class="btn run sm" data-action="start" data-id="${t.id}">▶ Взять в работу</button>`;
+  } else if(t.status==='in_progress'){
+    ctl=`<span class="timer live" data-live data-acc="${t.accumulatedMs||0}" data-started="${t.startedAt||0}">${fmtTimer(taskElapsed(t))}</span>
+      <button class="btn done-btn sm" data-action="finish" data-id="${t.id}">✓ Готово</button>`;
+  } else {
+    ctl=`<span class="timer fin" title="Затрачено времени">✓ ${fmtDur(t.accumulatedMs||0)}</span>
+      <button class="btn ghost sm" data-action="reopen" data-id="${t.id}" title="Возобновить">↻</button>`;
+  }
+  return `<div class="task-row status-${t.status}" style="--c:${t.color}">
+    <span class="task-dot"></span>
+    <div class="task-main">
+      <div class="task-name">${esc(t.name)}</div>
+      <div class="task-sub">
+        <span class="badge" style="background:${u.color}22;color:${u.color}">${u.name}</span>
+        <button class="due-chip ${di?di.cls:''}" data-action="due" data-id="${t.id}">${di?di.label:'📅 срок'}</button>
+      </div>
+    </div>
+    <div class="task-ctl">
+      ${ctl}
+      ${editMode?`
+        <button class="btn xs" data-action="move-up" data-id="${t.id}" title="Выше">▲</button>
+        <button class="btn xs" data-action="move-down" data-id="${t.id}" title="Ниже">▼</button>
+        <button class="btn ghost sm" data-action="edit-task" data-id="${t.id}" title="Изменить">✎</button>`:''}
+    </div>
+  </div>`;
+}
+
+/* ===================== Вкладка: Прогресс ===================== */
+function renderProgressTab(){
+  const videos=STORE.videos.slice().sort((a,b)=>a.createdAt-b.createdAt);
+  let totalMs=0, doneVideos=0;
+  videos.forEach(v=>{
+    const ts=STORE.tasks.filter(t=>t.videoId===v.id);
+    if(ts.length&&ts.every(t=>t.status==='done')) doneVideos++;
+    ts.forEach(t=>totalMs+=t.accumulatedMs||0);
+  });
+  let html=`<div class="prog-stats">
+    <div class="stat"><div class="stat-num">${videos.length}</div><div class="stat-lbl">всего роликов</div></div>
+    <div class="stat"><div class="stat-num">${doneVideos}</div><div class="stat-lbl">завершено</div></div>
+    <div class="stat"><div class="stat-num">${videos.length-doneVideos}</div><div class="stat-lbl">в работе</div></div>
+    <div class="stat"><div class="stat-num" style="font-size:19px">${fmtDur(totalMs)}</div><div class="stat-lbl">общее время</div></div>
+  </div>`;
+  if(!videos.length) return html+`<div class="empty">📊 Нет данных. Добавьте ролики во вкладке «Ролики».</div>`;
+  html+=videos.map(progressVideo).join('');
+  return html;
+}
+function progressVideo(v){
+  const tasks=STORE.tasks.filter(t=>t.videoId===v.id).sort((a,b)=>(a.order||0)-(b.order||0));
+  let body;
+  if(!tasks.length){
+    body='<div class="muted small">Нет этапов</div>';
+  } else if(tasks.every(t=>t.status==='done')){
+    const times=tasks.map(t=>t.accumulatedMs||0);
+    const total=times.reduce((a,b)=>a+b,0);
+    const segs=tasks.map((t,i)=>{
+      const p=total?times[i]/total*100:100/tasks.length;
+      return `<div class="pseg" style="width:${p}%;background:${t.color}"
+        title="${esc(t.name)}: ${fmtDur(times[i])} (${Math.round(p)}%)"></div>`;
+    }).join('');
+    const legend=tasks.map((t,i)=>{
+      const p=total?Math.round(times[i]/total*100):0;
+      return `<div class="leg"><span class="leg-dot" style="background:${t.color}"></span>
+        ${esc(t.name)} — <b>${p}%</b> <span class="muted">${fmtDur(times[i])}</span></div>`;
+    }).join('');
+    body=`<div class="pbar done">${segs}</div>
+      <div class="pbar-cap">✅ Ролик завершён · общее время работы: <b>${fmtDur(total)}</b></div>
+      <div class="legend">${legend}</div>`;
+  } else {
+    const w=100/tasks.length;
+    const segs=tasks.map(t=>{
+      const cls=t.status==='done'?'done':t.status==='in_progress'?'prog':'todo';
+      return `<div class="pseg ${cls}" style="width:${w}%;--c:${t.color}"
+        title="${esc(t.name)} — ${STATUS_RU[t.status]}"></div>`;
+    }).join('');
+    const done=tasks.filter(t=>t.status==='done').length;
+    body=`<div class="pbar">${segs}</div>
+      <div class="pbar-cap">${done} из ${tasks.length} этапов готово · <b>${Math.round(done/tasks.length*100)}%</b></div>`;
+  }
+  return `<div class="prog-video"><h3>🎞 ${esc(v.title)}</h3>${body}</div>`;
+}
+
+/* ===================== Вкладка: Ссылки ===================== */
+function renderLinksTab(){
+  const videos=STORE.videos.slice().sort((a,b)=>a.createdAt-b.createdAt);
+  let links=STORE.links.slice().sort((a,b)=>b.createdAt-a.createdAt);
+  if(linkVideoFilter==='none')      links=links.filter(l=>!l.videoId);
+  else if(linkVideoFilter!=='all')  links=links.filter(l=>l.videoId===linkVideoFilter);
+  if(linkCatFilter!=='all')         links=links.filter(l=>l.category===linkCatFilter);
+
+  return `
+  <form class="add-link card" data-form="add-link">
+    <div class="add-link-row">
+      <input name="title" data-draft="al-title" placeholder="Название ссылки" required>
+      <input name="url" type="url" data-draft="al-url" placeholder="https://…" required>
+    </div>
+    <div class="add-link-row">
+      <select name="category">${Object.keys(LINK_CATS).map(c=>`<option>${c}</option>`).join('')}</select>
+      <select name="videoId">
+        <option value="">Общая ссылка (без ролика)</option>
+        ${videos.map(v=>`<option value="${v.id}">${esc(v.title)}</option>`).join('')}
+      </select>
+      <button class="btn">+ Добавить ссылку</button>
+    </div>
+  </form>
+  <div class="filters">
+    <select data-filter="link-video">
+      <option value="all"${linkVideoFilter==='all'?' selected':''}>Все ролики</option>
+      <option value="none"${linkVideoFilter==='none'?' selected':''}>Общие ссылки</option>
+      ${videos.map(v=>`<option value="${v.id}"${linkVideoFilter===v.id?' selected':''}>${esc(v.title)}</option>`).join('')}
+    </select>
+    <select data-filter="link-cat">
+      <option value="all"${linkCatFilter==='all'?' selected':''}>Все категории</option>
+      ${Object.keys(LINK_CATS).map(c=>`<option${linkCatFilter===c?' selected':''}>${c}</option>`).join('')}
+    </select>
+  </div>
+  <div class="links-list">
+    ${links.length?links.map(linkCard).join(''):'<div class="empty">🔗 Ссылок пока нет.</div>'}
+  </div>`;
+}
+function linkCard(l){
+  const v=l.videoId?video(l.videoId):null;
+  const cmts=STORE.comments.filter(c=>c.linkId===l.id).sort((a,b)=>a.createdAt-b.createdAt);
+  const color=LINK_CATS[l.category]||'#888';
+  return `<div class="link-card">
+    <div class="link-top">
+      <span class="cat-badge" style="background:${color}22;color:${color}">${esc(l.category)}</span>
+      <a class="link-title" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)} ↗</a>
+      <button class="btn ghost sm" data-action="del-link" data-id="${l.id}" title="Удалить">🗑</button>
+    </div>
+    <div class="link-meta">
+      ${v?'🎞 '+esc(v.title)+' · ':''}добавил(а) ${USERS[l.addedBy]?USERS[l.addedBy].name:'—'} · ${fmtAgo(l.createdAt)}
+    </div>
+    ${cmts.length?`<div class="comments">${cmts.map(c=>{
+      const cu=USERS[c.author];
+      return `<div class="cmt">
+        <b style="color:${cu?cu.color:'#888'}">${cu?cu.name:'—'}</b>
+        <span>${esc(c.text)}</span><i>${fmtAgo(c.createdAt)}</i></div>`;
+    }).join('')}</div>`:''}
+    <form class="cmt-form" data-form="comment" data-id="${l.id}">
+      <input data-draft="cmt-${l.id}" placeholder="Комментарий…" autocomplete="off">
+      <button class="btn sm">→</button>
+    </form>
+  </div>`;
+}
+
+/* ===================== Вкладка: Лента ===================== */
+function renderFeedTab(){
+  const notes=STORE.feed.slice().sort((a,b)=>b.createdAt-a.createdAt);
+  return `<div class="feed-wrap">
+    <form class="feed-form" data-form="feed">
+      <textarea data-draft="feed-input" placeholder="Короткая заметка для команды…" rows="2"></textarea>
+      <button class="btn">Опубликовать</button>
+    </form>
+    <div class="feed-list">
+      ${notes.length?notes.map(n=>{
+        const u=USERS[n.author];
+        return `<div class="note">
+          <span class="avatar sm" style="background:${u?u.color:'#888'}">${u?u.initial:'?'}</span>
+          <div class="note-body">
+            <div class="note-head">
+              <b>${u?u.name:'—'}</b><i>${fmtAgo(n.createdAt)}</i>
+              <button class="btn xs" data-action="del-note" data-id="${n.id}" title="Удалить">🗑</button>
+            </div>
+            <div class="note-text">${esc(n.text).replace(/\n/g,'<br>')}</div>
+          </div></div>`;
+      }).join(''):'<div class="empty">💬 Пока нет заметок. Напишите первую.</div>'}
+    </div>
+  </div>`;
+}
+
+/* ===================== Модальные окна ===================== */
+function modalShell(title,body,wide){
+  return `<div class="modal-backdrop" data-action="close-bg">
+    <div class="modal${wide?' wide':''}" role="dialog">
+      <div class="modal-head"><h3>${esc(title)}</h3>
+        <button class="btn ghost sm" data-action="close-modal">✕</button></div>
+      <div class="modal-body">${body}</div>
+    </div></div>`;
+}
+function openModal(html){ $('#modalRoot').innerHTML=html; }
+function closeModal(){ $('#modalRoot').innerHTML=''; }
+
+function assigneeSelect(val){
+  return `<select id="m-assignee">
+    <option value="rodion"${val==='rodion'?' selected':''}>Родион</option>
+    <option value="svetlana"${val==='svetlana'?' selected':''}>Светлана</option>
+    <option value="both"${val==='both'?' selected':''}>Общая</option>
+  </select>`;
+}
+function taskFields(t){
+  return `<label>Название этапа<input id="m-name" value="${esc(t.name||'')}"></label>
+    <label>Ответственный${assigneeSelect(t.assignee||'rodion')}</label>
+    <label>Цвет этапа<input type="color" id="m-color" value="${t.color||'#FF5C6C'}"></label>
+    <label>Срок выполнения<input type="date" id="m-due" value="${t.dueDate||''}"></label>`;
+}
+function taskEditModal(t){
+  return modalShell('Изменить этап',
+    taskFields(t)+`<div class="modal-actions">
+      <button class="btn danger" data-action="delete-task" data-id="${t.id}">Удалить этап</button>
+      <button class="btn" data-action="save-task" data-id="${t.id}">Сохранить</button>
+    </div>`);
+}
+function addTaskModal(videoId){
+  return modalShell('Новый этап',
+    taskFields({color:'#FF5C6C',assignee:'rodion'})+`<div class="modal-actions">
+      <button class="btn ghost" data-action="close-modal">Отмена</button>
+      <button class="btn" data-action="create-task" data-id="${videoId}">Добавить</button>
+    </div>`);
+}
+function videoEditModal(v){
+  return modalShell('Изменить ролик',
+    `<label>Название ролика<input id="m-vtitle" value="${esc(v.title)}"></label>
+     <div class="modal-actions">
+       <button class="btn danger" data-action="delete-video" data-id="${v.id}">Удалить ролик</button>
+       <button class="btn" data-action="save-video" data-id="${v.id}">Сохранить</button>
+     </div>`);
+}
+function dueModal(t){
+  return modalShell('Срок выполнения',
+    `<div class="muted small" style="margin-bottom:12px">Этап: <b style="color:var(--text)">${esc(t.name)}</b></div>
+     <label>Дата дедлайна<input type="date" id="m-due" value="${t.dueDate||''}"></label>
+     <div class="modal-actions">
+       ${t.dueDate?`<button class="btn ghost" data-action="clear-due" data-id="${t.id}">Убрать срок</button>`:''}
+       <button class="btn" data-action="save-due" data-id="${t.id}">Сохранить</button>
+     </div>`);
+}
+function helpModal(){
+  const rules=`rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}`;
+  return modalShell('Настройка и помощь',`
+    <div class="help-mode ${MODE}">${MODE==='cloud'
+      ? '☁️ Облачный режим активен — данные синхронизируются через Firebase.'
+      : '⚠️ Демо-режим — данные только в этом браузере. Подключите Firebase ниже.'}</div>
+    <p style="font-weight:800;margin-bottom:12px">Подключение Firebase (синхронизация)</p>
+    <div class="help-step"><div class="help-num">1</div><div>Откройте <b>console.firebase.google.com</b>, войдите в Google-аккаунт, нажмите «Создать проект».</div></div>
+    <div class="help-step"><div class="help-num">2</div><div>В проекте: «Сборка» → <b>Firestore Database</b> → «Создать базу данных» → регион europe-west → «В тестовом режиме».</div></div>
+    <div class="help-step"><div class="help-num">3</div><div>Вкладка <b>«Правила»</b> → вставьте правила ниже → «Опубликовать»:</div></div>
+    <div class="code">${esc(rules)}</div>
+    <div class="help-step"><div class="help-num">4</div><div>Шестерёнка (Настройки проекта) → «Ваши приложения» → значок <b>&lt;/&gt;</b> (Web) → зарегистрируйте приложение.</div></div>
+    <div class="help-step"><div class="help-num">5</div><div>Скопируйте объект <b>firebaseConfig</b> и вставьте его в начало тега &lt;script&gt; в файле <b>index.html</b> (блок с комментарием FIREBASE CONFIG).</div></div>
+    <div class="help-step"><div class="help-num">6</div><div>Сохраните файл и обновите страницу. Баннер демо-режима исчезнет.</div></div>
+    <p class="small muted" style="margin-top:14px">Открытые правила означают, что данные доступны любому, кто знает адрес сайта. Для приватного дашборда двух человек этого достаточно — просто не публикуйте ссылку.</p>
+    <div class="modal-actions"><button class="btn" data-action="close-modal">Понятно</button></div>
+  `,true);
+}
+
+/* ===================== Обработчики ===================== */
+document.addEventListener('click',async e=>{
+  const loginBtn=e.target.closest('[data-login]');
+  if(loginBtn){ login(loginBtn.dataset.login); return; }
+
+  const tabBtn=e.target.closest('[data-tab]');
+  if(tabBtn){ activeTab=tabBtn.dataset.tab; renderTabNav(); renderTabContent(); return; }
+
+  const a=e.target.closest('[data-action]');
+  if(!a) return;
+  const act=a.dataset.action, id=a.dataset.id;
+
+  switch(act){
+    case 'toggle-edit':
+      editMode=!editMode;
+      localStorage.setItem('kink-edit',editMode?'1':'0');
+      renderTopbar(); renderTabContent(); break;
+    case 'logout': logout(); break;
+    case 'help': openModal(helpModal()); break;
+    case 'close-modal': closeModal(); break;
+    case 'close-bg': if(e.target===a) closeModal(); break;
+
+    case 'vfilter': videoFilter=a.dataset.f; renderTabContent(); break;
+
+    case 'start':  { const t=task(id); if(t) startTask(t); } break;
+    case 'finish': { const t=task(id); if(t) finishTask(t); } break;
+    case 'reopen': { const t=task(id); if(t) reopenTask(t); } break;
+    case 'move-up':   moveTask(id,-1); break;
+    case 'move-down': moveTask(id, 1); break;
+
+    case 'due': { const t=task(id); if(t) openModal(dueModal(t)); } break;
+    case 'save-due':
+      dbUpdate('tasks',id,{dueDate:$('#m-due').value||null}); closeModal(); break;
+    case 'clear-due':
+      dbUpdate('tasks',id,{dueDate:null}); closeModal(); break;
+
+    case 'edit-task': { const t=task(id); if(t) openModal(taskEditModal(t)); } break;
+    case 'save-task':
+      dbUpdate('tasks',id,{
+        name:($('#m-name').value||'').trim()||'Без названия',
+        assignee:$('#m-assignee').value,
+        color:$('#m-color').value,
+        dueDate:$('#m-due').value||null
+      });
+      closeModal(); break;
+    case 'delete-task':
+      if(confirm('Удалить этот этап?')){ dbRemove('tasks',id); closeModal(); } break;
+
+    case 'add-task': openModal(addTaskModal(id)); break;
+    case 'create-task': {
+      const order=STORE.tasks.filter(t=>t.videoId===id).length;
+      dbAdd('tasks',{
+        videoId:id,
+        name:($('#m-name').value||'').trim()||'Новый этап',
+        assignee:$('#m-assignee').value,
+        color:$('#m-color').value,
+        status:'todo', startedAt:null, accumulatedMs:0, finishedAt:null,
+        dueDate:$('#m-due').value||null, order, createdAt:Date.now()
+      });
+      closeModal(); break;
+    }
+
+    case 'edit-video': { const v=video(id); if(v) openModal(videoEditModal(v)); } break;
+    case 'save-video':
+      dbUpdate('videos',id,{title:($('#m-vtitle').value||'').trim()||'Без названия'});
+      closeModal(); break;
+    case 'delete-video':
+      if(confirm('Удалить ролик со всеми этапами и ссылками?')){ deleteVideo(id); closeModal(); } break;
+
+    case 'del-link':
+      if(confirm('Удалить ссылку и комментарии к ней?')) deleteLink(id); break;
+    case 'del-note':
+      if(confirm('Удалить заметку?')) dbRemove('feed',id); break;
+  }
+});
+
+document.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=e.target, kind=f.dataset.form;
+
+  if(kind==='add-video'){
+    const inp=f.querySelector('input'), t=inp.value.trim();
+    if(t){ delete drafts['add-video']; await createVideo(t); }
+  }
+  else if(kind==='comment'){
+    const inp=f.querySelector('input'), txt=inp.value.trim();
+    if(txt){
+      delete drafts['cmt-'+f.dataset.id];
+      await dbAdd('comments',{linkId:f.dataset.id,author:currentUser,text:txt,createdAt:Date.now()});
+    }
+  }
+  else if(kind==='feed'){
+    const ta=f.querySelector('textarea'), txt=ta.value.trim();
+    if(txt){
+      delete drafts['feed-input'];
+      await dbAdd('feed',{author:currentUser,text:txt,createdAt:Date.now()});
+    }
+  }
+  else if(kind==='add-link'){
+    const fd=new FormData(f);
+    const title=(fd.get('title')||'').trim(), url=(fd.get('url')||'').trim();
+    if(title&&url){
+      delete drafts['al-title']; delete drafts['al-url'];
+      await dbAdd('links',{
+        title,url,category:fd.get('category'),
+        videoId:fd.get('videoId')||null,
+        addedBy:currentUser,createdAt:Date.now()
+      });
+    }
+  }
+});
+
+document.addEventListener('input',e=>{
+  const el=e.target.closest('[data-draft]');
+  if(el) drafts[el.dataset.draft]=el.value;
+});
+document.addEventListener('change',e=>{
+  const fl=e.target.dataset.filter;
+  if(fl==='link-video'){ linkVideoFilter=e.target.value; renderTabContent(); }
+  if(fl==='link-cat'){   linkCatFilter=e.target.value;   renderTabContent(); }
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+/* ===================== Таймеры ===================== */
+setInterval(()=>{
+  $$('[data-live]').forEach(el=>{
+    const acc=+el.dataset.acc||0, st=+el.dataset.started||0;
+    el.textContent=fmtTimer(acc+(st?Date.now()-st:0));
+  });
+},1000);
+
+/* ===================== Старт ===================== */
+function init(){
+  initStorage();
+  if(currentUser){ login(currentUser); }
+  else { $('#loginOverlay').hidden=false; }
+}
+window.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
